@@ -48,6 +48,24 @@ export type CacheComposicao = Map<string, Omit<ItemComposicao, keyof ReturnType<
 const chaveItem = (i: { alimento: string; quantidade: string }) =>
   `${i.alimento.trim().toLowerCase().replace(/\s+/g, " ")}|${i.quantidade.trim().toLowerCase().replace(/\s+/g, " ")}`;
 
+/** Item que a IA deixou sem resposta: não entra no cache, para ser recalculado na próxima vez. */
+const semComposicao = (c: ItemComposicao) =>
+  !c.fonte && !c.kcal && !c.carboidratos && !c.proteinas && !c.lipidios;
+
+/** Cache com teto de itens: ao encher, descarta o mais antigo. */
+export function criarCacheComposicao(limite: number): CacheComposicao {
+  const cache: CacheComposicao = new Map();
+  const set = cache.set.bind(cache);
+  cache.set = (chave, valor) => {
+    if (!cache.has(chave) && cache.size >= limite) {
+      const maisAntiga = cache.keys().next();
+      if (!maisAntiga.done) cache.delete(maisAntiga.value);
+    }
+    return set(chave, valor);
+  };
+  return cache;
+}
+
 export function comCacheDeComposicao(
   cache: CacheComposicao,
   calcular: (itens: ReturnType<typeof alimentosDoDiario>) => Promise<ItemComposicao[]>,
@@ -59,7 +77,7 @@ export function comCacheDeComposicao(
       const calculados = await calcular(unicos);
       calculados.forEach((c, n) => {
         const origem = unicos[n];
-        if (!origem) return;
+        if (!origem || semComposicao(c)) return;
         const { kcal, carboidratos, proteinas, lipidios, fonte } = c;
         cache.set(chaveItem(origem), { kcal, carboidratos, proteinas, lipidios, fonte } as never);
       });
