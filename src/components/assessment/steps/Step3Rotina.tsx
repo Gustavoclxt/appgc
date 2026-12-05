@@ -161,93 +161,89 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
   return (
     <div className="space-y-6">
       <Panel titulo="Rotina de trabalho/faculdade">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div className="flex flex-col items-start gap-5">
-            <div className="flex items-end gap-1">
-              <Field label="Entrada" className="w-[120px]">
-                <TextInput type="time" value={a.entradaTrabalho} onChange={(v) => set("entradaTrabalho", v)} />
-              </Field>
-              <Field label="Saída" className="w-[120px]">
-                <TextInput type="time" value={a.saidaTrabalho} onChange={(v) => set("saidaTrabalho", v)} />
-              </Field>
-              {d.jornada && (
-                <span className="pb-2 text-[13px] font-medium text-ink">
-                  Tempo de trabalho: {d.jornada.horas}h{d.jornada.restoMinutos > 0 ? ` e ${d.jornada.restoMinutos}min` : ""}
-                </span>
-              )}
-            </div>
-            <Field label="Jornada alternativa">
-              <OptionRow
-                circular
-                value={a.jornadaAlternativa}
-                onChange={(v) => set("jornadaAlternativa", v as typeof a.jornadaAlternativa)}
-                options={simNao}
-              />
+        <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2">
+          <div className="flex items-end gap-1">
+            <Field label="Entrada" className="w-[120px]">
+              <TextInput type="time" value={a.entradaTrabalho} onChange={(v) => set("entradaTrabalho", v)} />
             </Field>
-            {a.jornadaAlternativa === "sim" && (
-              <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
-                <div className="flex items-end gap-1">
-                  <Field label="Entrada" className="w-[120px]">
-                    <TextInput type="time" value={a.entradaAlternativa} onChange={(v) => set("entradaAlternativa", v)} />
-                  </Field>
-                  <Field label="Saída" className="w-[120px]">
-                    <TextInput type="time" value={a.saidaAlternativa} onChange={(v) => set("saidaAlternativa", v)} />
-                  </Field>
-                </div>
-                <Field label="Dias da semana">
-                  <MultiOptionRow
-                    values={DIAS_SEMANA.filter((d) => a.diasAlternativa.split(", ").includes(d))}
-                    onChange={(vals) => set("diasAlternativa", DIAS_SEMANA.filter((d) => vals.includes(d)).join(", "))}
-                    options={DIAS_SEMANA.map((d) => ({ value: d, label: LETRA_DIA[d] ?? d, className: CLASSE_BOTAO_DIA }))}
-                  />
-                </Field>
-              </div>
+            <Field label="Saída" className="w-[120px]">
+              <TextInput type="time" value={a.saidaTrabalho} onChange={(v) => set("saidaTrabalho", v)} />
+            </Field>
+            {d.jornada && (
+              <span className="pb-2 text-[13px] font-medium text-ink">
+                Tempo de trabalho: {d.jornada.horas}h{d.jornada.restoMinutos > 0 ? ` e ${d.jornada.restoMinutos}min` : ""}
+              </span>
             )}
-            <Field label="Possui cozinha/copa no trabalho?">
-              <OptionRow
-                value={a.cozinhaTrabalho}
-                onChange={(v) => set("cozinhaTrabalho", v as typeof a.cozinhaTrabalho)}
-                options={simNao}
-              />
-            </Field>
           </div>
-          <div>
-            <Field label="Dias da semana" className="mb-5">
+          <Field label="Dias da semana">
               <MultiOptionRow
                 values={DIAS_SEMANA.filter((d) => a.diasTrabalho.split(", ").includes(d))}
                 onChange={(vals) => set("diasTrabalho", DIAS_SEMANA.filter((d) => vals.includes(d)).join(", "))}
                 options={DIAS_SEMANA.map((d) => ({ value: d, label: LETRA_DIA[d] ?? d, className: CLASSE_BOTAO_DIA }))}
               />
-            </Field>
-            <Field label="Intervalo para refeições?">
-              <div className="flex flex-wrap items-center gap-2">
-                <OptionRow
-                  value={a.intervaloRefeicoes}
-                  onChange={(v) => {
-                    set("intervaloRefeicoes", v as typeof a.intervaloRefeicoes);
-                    if (v !== "sim") set("intervaloRefeicoesHorarios", "");
-                  }}
-                  options={simNao}
-                />
-                {a.intervaloRefeicoes === "sim" && (
-                  <div className="min-w-[130px] flex-1">
-                    <TextInput
-                      value={a.intervaloRefeicoesHorarios}
-                      onChange={(v) => set("intervaloRefeicoesHorarios", v)}
-                      placeholder="Horário(s)"
-                    />
-                  </div>
-                )}
-              </div>
-            </Field>
-            <Field label="Pratica atividade física?" className="mt-5">
+          </Field>
+          <Field label="Jornada alternativa">
+            <OptionRow
+              circular
+              value={a.jornadaAlternativa}
+              onChange={(v) => set("jornadaAlternativa", v as typeof a.jornadaAlternativa)}
+              options={simNao}
+            />
+          </Field>
+          <Field label="Intervalo para refeições?">
+            <div className="flex flex-wrap items-center gap-2">
               <OptionRow
-                value={a.praticaAtividadeFisica}
-                onChange={(v) => set("praticaAtividadeFisica", v as typeof a.praticaAtividadeFisica)}
+                value={a.intervaloRefeicoes}
+                onChange={(v) => {
+                  set("intervaloRefeicoes", v as typeof a.intervaloRefeicoes);
+                  if (v !== "sim") set("intervaloRefeicoesHorarios", "");
+                }}
                 options={simNao}
               />
-            </Field>
-          </div>
+              {a.intervaloRefeicoes === "sim" && (
+                <div className="min-w-[130px] flex-1">
+                  <TextInput
+                    value={a.intervaloRefeicoesHorarios}
+                    onChange={(v) => set("intervaloRefeicoesHorarios", v)}
+                    placeholder="Horário(s)"
+                  />
+                </div>
+              )}
+            </div>
+          </Field>
+          {a.jornadaAlternativa === "sim" && (
+            <>
+              <div className="flex items-end gap-1">
+                <Field label="Entrada" className="w-[120px]">
+                  <TextInput type="time" value={a.entradaAlternativa} onChange={(v) => set("entradaAlternativa", v)} />
+                </Field>
+                <Field label="Saída" className="w-[120px]">
+                  <TextInput type="time" value={a.saidaAlternativa} onChange={(v) => set("saidaAlternativa", v)} />
+                </Field>
+              </div>
+              <Field label="Dias da semana">
+              <MultiOptionRow
+                values={DIAS_SEMANA.filter((d) => a.diasAlternativa.split(", ").includes(d))}
+                onChange={(vals) => set("diasAlternativa", DIAS_SEMANA.filter((d) => vals.includes(d)).join(", "))}
+                options={DIAS_SEMANA.map((d) => ({ value: d, label: LETRA_DIA[d] ?? d, className: CLASSE_BOTAO_DIA }))}
+              />
+              </Field>
+            </>
+          )}
+          <Field label="Possui cozinha/copa no trabalho?">
+            <OptionRow
+              value={a.cozinhaTrabalho}
+              onChange={(v) => set("cozinhaTrabalho", v as typeof a.cozinhaTrabalho)}
+              options={simNao}
+            />
+          </Field>
+          <Field label="Pratica atividade física?">
+            <OptionRow
+              value={a.praticaAtividadeFisica}
+              onChange={(v) => set("praticaAtividadeFisica", v as typeof a.praticaAtividadeFisica)}
+              options={simNao}
+            />
+          </Field>
         </div>
         {a.praticaAtividadeFisica === "sim" && (
         <>
