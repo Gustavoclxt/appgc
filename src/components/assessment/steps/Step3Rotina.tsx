@@ -196,7 +196,7 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
                   options={simNao}
                 />
                 {a.intervaloRefeicoes === "sim" && (
-                  <div className="w-[130px]">
+                  <div className="min-w-[130px] flex-1">
                     <TextInput
                       value={a.intervaloRefeicoesHorarios}
                       onChange={(v) => set("intervaloRefeicoesHorarios", v)}
