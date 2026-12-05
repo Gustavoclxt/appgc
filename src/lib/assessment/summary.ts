@@ -91,6 +91,8 @@ export function buildResumo(a: Assessment, d: DerivedResults, composicao: Compos
   t += li("Qualidade do sono", a.qualidadeSono);
   t += li("Entrada no trabalho/faculdade", a.entradaTrabalho);
   t += li("Saída do trabalho/faculdade", a.saidaTrabalho);
+  t += li("Dias de trabalho/faculdade", a.diasTrabalho);
+  if (a.jornadaAlternativa === "sim") t += li("Jornada alternativa", [a.entradaAlternativa && `entrada ${a.entradaAlternativa}`, a.saidaAlternativa && `saída ${a.saidaAlternativa}`, a.diasAlternativa].filter(Boolean).join(", "));
   t += li("Jornada de trabalho", d.jornada ? `${d.jornada.horas}h ${d.jornada.restoMinutos}min` : "");
   t += li(
     "Intervalo para refeições",

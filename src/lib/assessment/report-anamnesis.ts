@@ -113,6 +113,8 @@ export function anamneseParaRelatorio(a: Assessment, d: DerivedResults): ReportS
     secao("rotina", "Rotina de trabalho/faculdade", [
       campo("Entrada", a.entradaTrabalho),
       campo("Saída", a.saidaTrabalho),
+      campo("Dias da semana", a.diasTrabalho),
+      campo("Jornada alternativa", a.jornadaAlternativa === "sim" ? `Sim — ${[a.entradaAlternativa && `entrada ${a.entradaAlternativa}`, a.saidaAlternativa && `saída ${a.saidaAlternativa}`, a.diasAlternativa].filter(Boolean).join(", ")}` : a.jornadaAlternativa === "nao" ? "Não" : ""),
       campo("Jornada calculada", d.jornada ? `${d.jornada.horas}h ${d.jornada.restoMinutos}min` : ""),
       campo("Possui cozinha/copa no trabalho?", simNao(a.cozinhaTrabalho)),
       campo("Intervalo para refeições?", a.intervaloRefeicoes === "sim" ? `Sim${a.intervaloRefeicoesHorarios ? ` · ${a.intervaloRefeicoesHorarios}` : ""}` : simNao(a.intervaloRefeicoes)),

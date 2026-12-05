@@ -125,6 +125,11 @@ export interface Assessment {
   // 3. Rotina de trabalho
   entradaTrabalho: string;
   saidaTrabalho: string;
+  diasTrabalho: string;
+  jornadaAlternativa: "sim" | "nao" | "";
+  entradaAlternativa: string;
+  saidaAlternativa: string;
+  diasAlternativa: string;
   intervaloRefeicoes: "sim" | "nao" | "";
   intervaloRefeicoesHorarios: string;
   praticaAtividadeFisica: "sim" | "nao" | "";

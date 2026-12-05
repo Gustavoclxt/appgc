@@ -73,6 +73,11 @@ export function createEmptyAssessment(): Assessment {
 
     entradaTrabalho: "",
     saidaTrabalho: "",
+    diasTrabalho: "",
+    jornadaAlternativa: "",
+    entradaAlternativa: "",
+    saidaAlternativa: "",
+    diasAlternativa: "",
     intervaloRefeicoes: "",
     intervaloRefeicoesHorarios: "",
     praticaAtividadeFisica: "",

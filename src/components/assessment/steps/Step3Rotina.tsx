@@ -176,6 +176,33 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
                 </span>
               )}
             </div>
+            <Field label="Jornada alternativa">
+              <OptionRow
+                circular
+                value={a.jornadaAlternativa}
+                onChange={(v) => set("jornadaAlternativa", v as typeof a.jornadaAlternativa)}
+                options={simNao}
+              />
+            </Field>
+            {a.jornadaAlternativa === "sim" && (
+              <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
+                <div className="flex items-end gap-1">
+                  <Field label="Entrada" className="w-[120px]">
+                    <TextInput type="time" value={a.entradaAlternativa} onChange={(v) => set("entradaAlternativa", v)} />
+                  </Field>
+                  <Field label="Saída" className="w-[120px]">
+                    <TextInput type="time" value={a.saidaAlternativa} onChange={(v) => set("saidaAlternativa", v)} />
+                  </Field>
+                </div>
+                <Field label="Dias da semana">
+                  <MultiOptionRow
+                    values={DIAS_SEMANA.filter((d) => a.diasAlternativa.split(", ").includes(d))}
+                    onChange={(vals) => set("diasAlternativa", DIAS_SEMANA.filter((d) => vals.includes(d)).join(", "))}
+                    options={DIAS_SEMANA.map((d) => ({ value: d, label: LETRA_DIA[d] ?? d, className: CLASSE_BOTAO_DIA }))}
+                  />
+                </Field>
+              </div>
+            )}
             <Field label="Possui cozinha/copa no trabalho?">
               <OptionRow
                 value={a.cozinhaTrabalho}
@@ -185,6 +212,13 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
             </Field>
           </div>
           <div>
+            <Field label="Dias da semana" className="mb-5">
+              <MultiOptionRow
+                values={DIAS_SEMANA.filter((d) => a.diasTrabalho.split(", ").includes(d))}
+                onChange={(vals) => set("diasTrabalho", DIAS_SEMANA.filter((d) => vals.includes(d)).join(", "))}
+                options={DIAS_SEMANA.map((d) => ({ value: d, label: LETRA_DIA[d] ?? d, className: CLASSE_BOTAO_DIA }))}
+              />
+            </Field>
             <Field label="Intervalo para refeições?">
               <div className="flex flex-wrap items-center gap-2">
                 <OptionRow
