@@ -496,6 +496,14 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
               )}
             </div>
           </Field>
+          <Field label="Como você avalia seu apetite?">
+            <OptionRow
+              circular
+              value={a.observacoesFome}
+              onChange={(v) => set("observacoesFome", v)}
+              options={["Péssimo", "Ruim", "Moderado", "Bom", "Ótimo"].map((x) => ({ value: x, label: x }))}
+            />
+          </Field>
           <Field label="Em quais horários sente mais fome ou vontade de comer?">
             <MultiOptionRow
               circular
@@ -512,14 +520,6 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
         </div>
 
         <div className="mt-7 grid grid-cols-1 gap-5">
-          <Field label="Como você avalia seu apetite?">
-            <OptionRow
-              circular
-              value={a.observacoesFome}
-              onChange={(v) => set("observacoesFome", v)}
-              options={["Péssimo", "Ruim", "Moderado", "Bom", "Ótimo"].map((x) => ({ value: x, label: x }))}
-            />
-          </Field>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:items-start">
             <Field label="Hábito de beliscar ao longo do dia?">
               <OptionRow
