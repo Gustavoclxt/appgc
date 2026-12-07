@@ -2,7 +2,7 @@ export const CONDICOES_COMUNS = [
   "Anemia", "Ansiedade",
   "Câncer", "Cardiopatia congênita", "Colite", "Depressão",
   "Diabetes", "Diabetes tipo 1", "Diabetes tipo 2", "Dislipidemia",
-  "Doença celíaca", "Doença renal crônica (DRC)", "Enxaqueca", "Epilepsia", "Gastrite", "Hepatite", "Hipertensão",
+  "Doença celíaca", "Doença renal crônica (DRC)", "Enxaqueca", "Gastrite", "Hepatite", "Hipertensão",
   "Hipertireoidismo", "Hipotireoidismo",
   "Obesidade", "Osteoporose", "Problemas cardíacos",
   "Problemas circulatórios", "Problemas renais", "Refluxo gastroesofágico", "Rinite",
