@@ -1,12 +1,12 @@
 export const CONDICOES_COMUNS = [
-  "Alergia à Proteína do Leite de Vaca (APLV)", "Anemia", "Ansiedade",
+  "Anemia", "Ansiedade",
   "Asma", "Câncer", "Cardiopatia congênita", "Colite", "Depressão",
   "Dermatite atópica", "Diabetes", "Diabetes tipo 1", "Diabetes tipo 2", "Dislipidemia",
-  "Doença celíaca", "Doença renal crônica (DRC)", "Enxaqueca", "Epilepsia", "Gastrite", "Hepatite", "Herpes", "Hipertensão",
-  "Hipertireoidismo", "Hipoglicemia", "Hipotireoidismo", "Intolerância à lactose",
+  "Doença celíaca", "Doença renal crônica (DRC)", "Enxaqueca", "Epilepsia", "Gastrite", "Hepatite", "Hipertensão",
+  "Hipertireoidismo", "Hipoglicemia", "Hipotireoidismo",
   "Obesidade", "Osteoporose", "Problemas cardíacos",
   "Problemas circulatórios", "Problemas renais", "Refluxo gastroesofágico", "Rinite",
-  "Síndrome dos ovários policísticos (SOP)", "Sinusite", "TDAH", "Transtorno do Espectro Autista (TEA)",
+  "Síndrome dos ovários policísticos (SOP)", "TDAH", "Transtorno do Espectro Autista (TEA)",
 ];
 
 // Newlines separate selections; legacy clinical prose stays intact, including semicolons.

@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { adicionarCondicao, condicoesSelecionadas, removerCondicao } from "./health-conditions";
+import { CONDICOES_COMUNS, adicionarCondicao, condicoesSelecionadas, removerCondicao } from "./health-conditions";
 
 describe("seleção de condições clínicas", () => {
+  it("não oferece as doenças retiradas da lista", () => {
+    for (const retirada of [
+      "Herpes",
+      "Sinusite",
+      "Alergia à Proteína do Leite de Vaca (APLV)",
+      "Intolerância à lactose",
+    ]) {
+      expect(CONDICOES_COMUNS).not.toContain(retirada);
+    }
+  });
   it("permite múltiplas doenças e inclusão de uma doença fora da lista", () => {
     const value = adicionarCondicao(adicionarCondicao("", "Anemia"), "Endometriose");
     expect(condicoesSelecionadas(value)).toEqual(["Anemia", "Endometriose"]);
