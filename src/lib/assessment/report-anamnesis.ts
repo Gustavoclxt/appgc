@@ -122,7 +122,7 @@ export function anamneseParaRelatorio(a: Assessment, d: DerivedResults): ReportS
       campo("Modalidade(s)", modalidades.join("; ")),
     ]),
     secao("habitos-alimentares", "Hábitos alimentares", [
-      campo("Quem prepara os alimentos", a.quemPrepara === "propria" ? "Própria pessoa" : a.quemPrepara === "outra" ? a.quemPreparaOutra || "Outra pessoa" : ""),
+      campo("Quem prepara os alimentos", a.quemPrepara === "propria" ? "Própria pessoa" : a.quemPrepara === "reveza" ? "Reveza" : a.quemPrepara === "outra" ? a.quemPreparaOutra || "Outra pessoa" : ""),
       campo("Come fora", a.comeFora === "sim" ? ["Sim", a.comeForaFrequencia, a.comeForaDias].filter(Boolean).join(" · ") : simNao(a.comeFora)),
       campo("Consome fritos", a.consomeFritos ? [{ sim: "Sim", "as-vezes": "Às vezes", nao: "Não" }[a.consomeFritos], a.consomeFritos !== "nao" ? a.fritosFrequencia : ""].filter(Boolean).join(" · ") : ""),
       campo("Horários de maior fome", a.horariosFome.filter(Boolean).join(", ")),

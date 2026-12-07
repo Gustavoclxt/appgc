@@ -138,7 +138,7 @@ export interface Assessment {
   modalidades: Modalidade[];
 
   // Rotina alimentar
-  quemPrepara: "propria" | "outra" | "";
+  quemPrepara: "propria" | "reveza" | "outra" | "";
   quemPreparaOutra: string;
   comeFora: "sim" | "nao" | "";
   comeForaFrequencia: string;

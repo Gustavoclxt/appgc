@@ -208,6 +208,25 @@ describe("nota e justificativa da modalidade de treino", () => {
   });
 });
 
+describe("quem prepara os alimentos", () => {
+  function campoQuemPrepara(quemPrepara: "propria" | "reveza" | "outra" | "") {
+    const a = createEmptyAssessment();
+    a.quemPrepara = quemPrepara;
+    return anamneseParaRelatorio(a, deriveResults(a)).flatMap((s) => s.fields).find((f) => f.label === "Quem prepara os alimentos");
+  }
+
+  it("exibe Reveza no relatório quando essa opção é marcada", () => {
+    expect(campoQuemPrepara("reveza")?.value).toBe("Reveza");
+    expect(campoQuemPrepara("propria")?.value).toBe("Própria pessoa");
+  });
+
+  it("leva Reveza ao resumo enviado para a análise", () => {
+    const a = createEmptyAssessment();
+    a.quemPrepara = "reveza";
+    expect(buildResumo(a, deriveResults(a))).toContain("Quem prepara: Reveza");
+  });
+});
+
 describe("grupo Leguminosas e ordem das preferências", () => {
   it("aparece como Leguminosas no relatório, com as opções marcadas", () => {
     const a = createEmptyAssessment();

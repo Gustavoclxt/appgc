@@ -438,6 +438,7 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
                 onChange={(v) => set("quemPrepara", v as typeof a.quemPrepara)}
                 options={[
                   { value: "propria", label: "Própria pessoa" },
+                  { value: "reveza", label: "Reveza" },
                   { value: "outra", label: "Outra pessoa" },
                 ]}
               />

@@ -116,7 +116,7 @@ export function buildResumo(a: Assessment, d: DerivedResults, composicao: Compos
   }
 
   t += "\n## Rotina alimentar\n";
-  t += li("Quem prepara", a.quemPrepara === "outra" ? a.quemPreparaOutra || "outra pessoa" : a.quemPrepara);
+  t += li("Quem prepara", a.quemPrepara === "outra" ? a.quemPreparaOutra || "outra pessoa" : a.quemPrepara === "reveza" ? "Reveza" : a.quemPrepara);
   t += li("Come fora", a.comeFora === "sim" ? `${a.comeForaFrequencia} ${a.comeForaDias}` : a.comeFora);
   t += li("Consome fritos", a.consomeFritos && a.consomeFritos !== "nao" ? `${a.consomeFritos} ${a.fritosFrequencia}` : a.consomeFritos);
   t += li("Horários de mais fome", a.horariosFome.filter(Boolean).join(", "));
