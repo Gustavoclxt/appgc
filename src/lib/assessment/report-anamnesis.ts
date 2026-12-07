@@ -126,7 +126,7 @@ export function anamneseParaRelatorio(a: Assessment, d: DerivedResults): ReportS
       campo("Come fora", a.comeFora === "sim" ? ["Sim", a.comeForaFrequencia, a.comeForaDias].filter(Boolean).join(" · ") : simNao(a.comeFora)),
       campo("Consome fritos", a.consomeFritos ? [{ sim: "Sim", "as-vezes": "Às vezes", nao: "Não" }[a.consomeFritos], a.consomeFritos !== "nao" ? a.fritosFrequencia : ""].filter(Boolean).join(" · ") : ""),
       campo("Horários de maior fome", a.horariosFome.filter(Boolean).join(", ")),
-      campo("Observações sobre fome/apetite", a.observacoesFome),
+      campo("Como você avalia seu apetite?", a.observacoesFome),
       campo("Hábito de beliscar ao longo do dia?", simNao(a.habitoBeliscar)),
       campo("O que?", a.habitoBeliscar === "sim" ? a.beliscarDescricao : ""),
     ]),

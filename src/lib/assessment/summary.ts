@@ -120,7 +120,7 @@ export function buildResumo(a: Assessment, d: DerivedResults, composicao: Compos
   t += li("Come fora", a.comeFora === "sim" ? `${a.comeForaFrequencia} ${a.comeForaDias}` : a.comeFora);
   t += li("Consome fritos", a.consomeFritos && a.consomeFritos !== "nao" ? `${a.consomeFritos} ${a.fritosFrequencia}` : a.consomeFritos);
   t += li("Horários de mais fome", a.horariosFome.filter(Boolean).join(", "));
-  t += li("Observações fome/apetite", a.observacoesFome);
+  t += li("Como você avalia seu apetite?", a.observacoesFome);
   t += li("Hábito de beliscar ao longo do dia", a.habitoBeliscar);
   if (a.habitoBeliscar === "sim") t += li("O que belisca", a.beliscarDescricao);
   t += li("Utiliza suplemento", a.usaSuplemento);
