@@ -1,12 +1,12 @@
 export const CONDICOES_COMUNS = [
   "Anemia", "Ansiedade",
-  "Asma", "Câncer", "Cardiopatia congênita", "Colite", "Depressão",
-  "Dermatite atópica", "Diabetes", "Diabetes tipo 1", "Diabetes tipo 2", "Dislipidemia",
+  "Câncer", "Cardiopatia congênita", "Colite", "Depressão",
+  "Diabetes", "Diabetes tipo 1", "Diabetes tipo 2", "Dislipidemia",
   "Doença celíaca", "Doença renal crônica (DRC)", "Enxaqueca", "Epilepsia", "Gastrite", "Hepatite", "Hipertensão",
-  "Hipertireoidismo", "Hipoglicemia", "Hipotireoidismo",
+  "Hipertireoidismo", "Hipotireoidismo",
   "Obesidade", "Osteoporose", "Problemas cardíacos",
   "Problemas circulatórios", "Problemas renais", "Refluxo gastroesofágico", "Rinite",
-  "Síndrome dos ovários policísticos (SOP)", "TDAH", "Transtorno do Espectro Autista (TEA)",
+  "Síndrome dos ovários policísticos (SOP)",
 ];
 
 // Newlines separate selections; legacy clinical prose stays intact, including semicolons.

@@ -8,6 +8,11 @@ describe("seleção de condições clínicas", () => {
       "Sinusite",
       "Alergia à Proteína do Leite de Vaca (APLV)",
       "Intolerância à lactose",
+      "Asma",
+      "Dermatite atópica",
+      "Hipoglicemia",
+      "TDAH",
+      "Transtorno do Espectro Autista (TEA)",
     ]) {
       expect(CONDICOES_COMUNS).not.toContain(retirada);
     }
