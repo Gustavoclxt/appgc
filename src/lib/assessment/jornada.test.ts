@@ -187,4 +187,11 @@ describe("Jornada de Recomposição Corporal", () => {
     expect(projecao.titulo).toBe("Projeção de emagrecimento");
     expect(projecao.linhas.some((l) => l.rotulo === "Potencial mensal de ganho muscular")).toBe(false);
   });
+
+  it("não exibe potencial ou projeções naturais na Jornada quando EAAs é Sim", () => {
+    const a = { ...createExampleAssessmentAllan(), eaas: "sim" as const };
+    const projecao = construirJornada(a, deriveResults(a), null).caminho.projecao;
+    expect(projecao.linhas.map((l) => l.rotulo)).toEqual(["Meta calórica diária"]);
+    expect(projecao.nota).toBe("");
+  });
 });

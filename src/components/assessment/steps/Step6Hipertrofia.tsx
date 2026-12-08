@@ -4,7 +4,7 @@ import {
   faixaEmKg,
   faixaPeso,
   formatarMeses,
-  objetivoPermiteHipertrofia,
+  podeMostrarPotencialHipertrofia,
 } from "@/lib/assessment/hypertrophy-potential";
 
 import { LinhaDoTempo } from "../LinhaDoTempo";
@@ -12,7 +12,7 @@ import { Panel } from "../fields";
 import type { StepProps } from "./types";
 
 export function Step6Hipertrofia({ a, d }: Pick<StepProps, "a" | "d">) {
-  if (!objetivoPermiteHipertrofia(a.objetivos)) return null;
+  if (!podeMostrarPotencialHipertrofia(a)) return null;
   const potencial = d.potencialHipertrofia;
 
   return (

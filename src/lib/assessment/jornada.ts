@@ -453,10 +453,12 @@ export function construirJornada(a: Assessment, d: DerivedResults, metas: MetasP
               },
               metaCaloricaLinha,
             ]
-          : [{ rotulo: "Potencial mensal de ganho muscular", valor: NI, tom: "neutro" as Tom }, metaCaloricaLinha],
+          : a.eaas === "sim"
+            ? [metaCaloricaLinha]
+            : [{ rotulo: "Potencial mensal de ganho muscular", valor: NI, tom: "neutro" as Tom }, metaCaloricaLinha],
         nota: potencial
           ? "Estimativas teóricas do modelo de Lyle McDonald, que dependem da adesão e da resposta individual."
-          : "Informe sexo, peso na avaliação antropométrica e o tempo de musculação para calcular as estimativas.",
+          : a.eaas === "sim" ? "" : "Informe sexo, peso na avaliação antropométrica e o tempo de musculação para calcular as estimativas.",
       }
     : {
         titulo: "Projeção de emagrecimento",

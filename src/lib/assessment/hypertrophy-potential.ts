@@ -90,6 +90,11 @@ export function objetivoEhHipertrofia(objetivos: string[]): boolean {
   return objetivos.some((objetivo) => normalizar(objetivo) === "hipertrofia");
 }
 
+/** Uso atual ou prévio de EAAs exclui a estimativa de potencial natural. */
+export function podeMostrarPotencialHipertrofia(a: Pick<Assessment, "objetivos" | "eaas">): boolean {
+  return a.eaas !== "sim" && objetivoPermiteHipertrofia(a.objetivos);
+}
+
 /** Interpreta textos como "6 meses", "2 anos" e "1 ano e 6 meses". */
 export function tempoPraticaEmMeses(valor: string): number | null {
   const texto = normalizar(valor).replace(",", ".");
@@ -144,7 +149,7 @@ function projecaoAnual(pesoKg: number, sexo: Sexo, tempoMeses: number) {
 
 /** Resultado único, sem arredondamento, consumido pela tela e por todos os relatórios. */
 export function calcularPotencialHipertrofia(a: Assessment, pesoKg: number | null): PotencialHipertrofia | null {
-  if (!objetivoPermiteHipertrofia(a.objetivos) || a.sexo === "" || pesoKg === null || !Number.isFinite(pesoKg) || pesoKg <= 0) return null;
+  if (!podeMostrarPotencialHipertrofia(a) || a.sexo === "" || pesoKg === null || !Number.isFinite(pesoKg) || pesoKg <= 0) return null;
 
   let tempoMeses: number | null = null;
   for (const modalidade of a.modalidades) {

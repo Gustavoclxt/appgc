@@ -8,6 +8,7 @@ import {
   faixaEmKg,
   faixaPeso,
   objetivoPermiteHipertrofia,
+  podeMostrarPotencialHipertrofia,
   tempoPraticaEmMeses,
 } from "./hypertrophy-potential";
 import { createEmptyAssessment } from "./initial-state";
@@ -47,6 +48,21 @@ function avaliacao(tempo = "6 meses") {
 }
 
 describe("Elegibilidade e dados do Potencial de Hipertrofia", () => {
+  it.each(["Hipertrofia", "Recomposição corporal"])("oculta o potencial para %s com uso atual ou prévio de EAAs", (objetivo) => {
+    const a = { ...avaliacao(), objetivos: [objetivo], eaas: "sim" as const };
+    expect(podeMostrarPotencialHipertrofia(a)).toBe(false);
+    expect(calcularPotencialHipertrofia(a, 82)).toBeNull();
+    const d = deriveResults(a);
+    expect(d.potencialHipertrofia).toBeNull();
+    expect(relatorioEstruturado(a, d, null).some((bloco) => bloco.titulo === "Potencial de Hipertrofia")).toBe(false);
+  });
+
+  it.each(["nao", ""] as const)("mantém o potencial para EAAs respondido como '%s'", (eaas) => {
+    const a = { ...avaliacao(), eaas };
+    expect(podeMostrarPotencialHipertrofia(a)).toBe(true);
+    expect(calcularPotencialHipertrofia(a, 82)).not.toBeNull();
+  });
+
   it("limita a exibição a Hipertrofia e Recomposição corporal", () => {
     expect(objetivoPermiteHipertrofia(["Hipertrofia"])).toBe(true);
     expect(objetivoPermiteHipertrofia(["Recomposição corporal"])).toBe(true);
