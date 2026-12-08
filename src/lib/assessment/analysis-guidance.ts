@@ -1,3 +1,4 @@
+import { planoSaudeInformado } from "./anthropometry-groups";
 import type { Assessment } from "./types";
 
 /** Conditional review instructions, not diagnoses or a substitute for the AI analysis. */
@@ -5,7 +6,7 @@ export function orientacoesParaAnalise(a: Assessment): string[] {
   const orientacoes: string[] = [];
   if (a.jaFezDieta === "nao") orientacoes.push("Sem acompanhamento nutricional anterior: considerar orientação sobre adesão e ensino prático de pesagem dos alimentos, sem rigidez desnecessária.");
   if (a.possuiExames === "nao") orientacoes.push("Sem exames bioquímicos recentes: sugerir avaliar a solicitação de exames pertinentes ao contexto clínico, sem painéis indiscriminados.");
-  if (a.planoSaude === "sim") orientacoes.push("Com plano de saúde: considerar encaminhamento para solicitação médica de exames pertinentes; não emitir uma solicitação médica nem assumir cobertura.");
+  if (planoSaudeInformado(a) === "sim") orientacoes.push("Com plano de saúde: considerar encaminhamento para solicitação médica de exames pertinentes; não emitir uma solicitação médica nem assumir cobertura.");
   if (a.alergia === "sim") orientacoes.push("Alergia/intolerância informada: destacar alerta e sugerir exclusões e substituições seguras conforme a descrição; não presumir o alérgeno ausente.");
   if (a.restricaoAlimentar === "vegetariano" || a.restricaoAlimentar === "vegano") orientacoes.push("Restrição alimentar informada: respeitar os alimentos excluídos pelo padrão declarado e sugerir alternativas compatíveis.");
   if (a.eaas === "sim") orientacoes.push("Uso atual ou prévio de EAAs: considerar substâncias, dose, frequência, possíveis interações e efeitos nutricionais; confirmar se o uso é atual e sugerir avaliação médica quando pertinente.");

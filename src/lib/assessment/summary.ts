@@ -1,5 +1,5 @@
 import { comObs } from "./food-preferences";
-import { observacoesExamesParaRelatorio } from "./anthropometry-groups";
+import { observacoesExamesParaRelatorio, planoSaudeInformado } from "./anthropometry-groups";
 import {
   fmt2,
   fmtData,
@@ -69,7 +69,7 @@ export function buildResumo(a: Assessment, d: DerivedResults, composicao: Compos
   if (a.habitosSociais.includes("Etilista")) t += li("Álcool (quantidade/frequência)", [a.etilismoQuantidade, a.etilismoFrequencia].filter(Boolean).join(" / "));
   if (a.habitosSociais.includes("Tabagista")) t += li("Tabaco (quantidade/frequência)", [a.tabagismoQuantidade, a.tabagismoFrequencia].filter(Boolean).join(" / "));
   if (a.habitosSociais.includes("Drogas")) t += li("Drogas", a.drogasDescricao);
-  t += li("Plano de saúde", a.planoSaude === "sim" ? "sim — considerar solicitação médica" : a.planoSaude);
+  t += li("Plano de saúde", planoSaudeInformado(a) === "sim" ? "sim — considerar solicitação médica" : planoSaudeInformado(a));
 
   const retirar = fraseAlimentosRetirar(a);
   t += li("Alimentos a retirar por preferências, alergias, aversões e restrições", retirar);

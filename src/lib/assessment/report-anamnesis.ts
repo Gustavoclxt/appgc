@@ -1,5 +1,5 @@
 import { comObs } from "./food-preferences";
-import { observacoesExamesParaRelatorio } from "./anthropometry-groups";
+import { observacoesExamesParaRelatorio, planoSaudeInformado } from "./anthropometry-groups";
 import type { DerivedResults } from "./calculations";
 import type { Assessment } from "./types";
 import {
@@ -89,7 +89,7 @@ export function anamneseParaRelatorio(a: Assessment, d: DerivedResults): ReportS
     ]),
     secao("exames-habitos", "Exames bioquímicos, Alergias e Hábitos", [
       campo("Possui exames bioquímicos recentes", simNao(a.possuiExames)),
-      campo("Tem plano de saúde", a.planoSaude === "sim" ? "Sim · Fazer solicitação médica." : simNao(a.planoSaude)),
+      campo("Tem plano de saúde", planoSaudeInformado(a) === "sim" ? "Sim · Fazer solicitação médica." : simNao(planoSaudeInformado(a))),
       campo("Alergia ou intolerância", a.alergia === "sim" ? `Sim${a.alergiaDescricao ? ` · ${a.alergiaDescricao}` : ""}` : simNao(a.alergia)),
       campo("Restrição alimentar", a.restricaoAlimentar === "nao" ? "Não" : a.restricaoAlimentar),
       campo("Uso de EAAs", a.eaas === "sim" ? `Sim${a.eaasDescricao ? ` · ${a.eaasDescricao}` : ""}` : simNao(a.eaas)),

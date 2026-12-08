@@ -7,7 +7,6 @@ describe("revisão condicional das respostas", () => {
   const regras: { nome: string; ativa: Partial<Assessment>; inativa: Partial<Assessment> }[] = [
     { nome: "Não ao acompanhamento anterior", ativa: { jaFezDieta: "nao" }, inativa: { jaFezDieta: "sim" } },
     { nome: "Não aos exames recentes", ativa: { possuiExames: "nao" }, inativa: { possuiExames: "sim" } },
-    { nome: "Sim ao plano de saúde", ativa: { planoSaude: "sim" }, inativa: { planoSaude: "nao" } },
     { nome: "Sim à alergia", ativa: { alergia: "sim" }, inativa: { alergia: "nao" } },
     { nome: "restrição vegetariana", ativa: { restricaoAlimentar: "vegetariano" }, inativa: { restricaoAlimentar: "nao" } },
     { nome: "restrição vegana", ativa: { restricaoAlimentar: "vegano" }, inativa: { restricaoAlimentar: "nao" } },
@@ -21,6 +20,13 @@ describe("revisão condicional das respostas", () => {
     { nome: "outra pessoa prepara", ativa: { quemPrepara: "outra" }, inativa: { quemPrepara: "propria" } },
     { nome: "Sim a beliscos", ativa: { habitoBeliscar: "sim" }, inativa: { habitoBeliscar: "nao" } },
   ];
+  it("plano de saúde só conta quando não há exames recentes", () => {
+    const a = createEmptyAssessment();
+    expect(orientacoesParaAnalise({ ...a, possuiExames: "nao", planoSaude: "sim" })).toHaveLength(2);
+    expect(orientacoesParaAnalise({ ...a, possuiExames: "nao", planoSaude: "nao" })).toHaveLength(1);
+    expect(orientacoesParaAnalise({ ...a, possuiExames: "sim", planoSaude: "sim" })).toHaveLength(0);
+    expect(orientacoesParaAnalise({ ...a, possuiExames: "", planoSaude: "sim" })).toHaveLength(0);
+  });
   for (const regra of regras) it(regra.nome, () => {
     const a = createEmptyAssessment();
     expect(orientacoesParaAnalise({ ...a, ...regra.ativa })).toHaveLength(1);

@@ -1,5 +1,5 @@
 import { novoId } from "@/lib/assessment/initial-state";
-import { podeAnexarExames } from "@/lib/assessment/anthropometry-groups";
+import { perguntaPlanoSaude, podeAnexarExames } from "@/lib/assessment/anthropometry-groups";
 import { AGUA_MAX, AGUA_MIN, AGUA_PASSO, escalaAgua, escalaAguaMeio, formatarLitros, formatarLitrosAgua, lerLitrosAgua } from "@/lib/assessment/hydration";
 import { Slider } from "@/components/ui/slider";
 import { ExamUpload } from "../ExamUpload";
@@ -190,9 +190,11 @@ export function Step2Anamnese({ a, set, d }: StepProps) {
               {podeAnexarExames(a) && <ExamUpload a={a} set={set} />}
             </div>
           </Field>
-          <Field label="Possui plano de saúde?">
-            <OptionRow value={a.planoSaude} onChange={(v) => set("planoSaude", v as typeof a.planoSaude)} options={simNao} />
-          </Field>
+          {perguntaPlanoSaude(a) && (
+            <Field label="Possui plano de saúde?">
+              <OptionRow value={a.planoSaude} onChange={(v) => set("planoSaude", v as typeof a.planoSaude)} options={simNao} />
+            </Field>
+          )}
           <Field label="Alergia e/ou intolerância alimentar?">
             <div className="flex flex-wrap items-center gap-3">
               <OptionRow value={a.alergia} onChange={(v) => set("alergia", v as typeof a.alergia)} options={simNao} />

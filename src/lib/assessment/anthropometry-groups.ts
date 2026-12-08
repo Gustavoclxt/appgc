@@ -55,6 +55,13 @@ export const podeAnexarExames = (a: Pick<Assessment, "possuiExames">) => a.possu
 export const observacoesExamesParaRelatorio = (a: Pick<Assessment, "possuiExames" | "observacoesExames">) =>
   podeAnexarExames(a) ? a.observacoesExames : "";
 
+/** "Possui plano de saúde?" só é perguntado a quem respondeu Não aos exames recentes. */
+export const perguntaPlanoSaude = (a: Pick<Assessment, "possuiExames">) => a.possuiExames === "nao";
+
+/** Resposta do plano de saúde válida apenas enquanto a pergunta é exibida. */
+export const planoSaudeInformado = (a: Pick<Assessment, "possuiExames" | "planoSaude">): Assessment["planoSaude"] =>
+  perguntaPlanoSaude(a) ? a.planoSaude : "";
+
 /** Peso medido mais recente da antropometria anexada; null quando nenhuma antropometria foi anexada. */
 export function pesoAntropometricoAnexado(a: Pick<Assessment, "indicadoresAntropometricos" | "dataAvaliacaoAntropometrica">): number | null {
   const pesos = a.indicadoresAntropometricos.flatMap((i) => {
