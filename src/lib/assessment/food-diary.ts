@@ -79,3 +79,29 @@ export function diarioParaRelatorio(refeicoes: Refeicao[]): RefeicaoRelatorio[] 
     }))
     .filter((refeicao) => refeicao.horario || refeicao.local || refeicao.alimentos.length > 0);
 }
+// Menu "Copiar refeição": lista as demais refeições do mesmo registro (R24h ou dia atípico),
+// identificadas pelo mesmo algarismo romano exibido na tela.
+export function opcoesCopiarRefeicao(refeicoes: Refeicao[], destinoId: string): { value: string; label: string }[] {
+  return refeicoes.flatMap((r, i) =>
+    r.id === destinoId
+      ? []
+      : [{ value: r.id, label: `${numeralRomano(i + 1)}. ${r.refeicao.trim() || "Refeição sem nome"}` }],
+  );
+}
+
+// Substitui os alimentos da refeição de destino por uma cópia (com novos ids) dos alimentos da origem.
+// Nome, horário e local do destino são preservados; as demais refeições não mudam.
+export function copiarRefeicao(
+  refeicoes: Refeicao[],
+  destinoId: string,
+  origemId: string,
+  novoId: () => string,
+): Refeicao[] {
+  const origem = refeicoes.find((r) => r.id === origemId);
+  if (!origem || origemId === destinoId) return refeicoes;
+  return refeicoes.map((r) =>
+    r.id === destinoId
+      ? { ...r, alimentos: origem.alimentos.map((al) => ({ id: novoId(), alimento: al.alimento, quantidade: al.quantidade })) }
+      : r,
+  );
+}

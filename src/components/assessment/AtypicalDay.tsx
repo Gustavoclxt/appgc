@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { novoId } from "@/lib/assessment/initial-state";
 import { agruparItensPorRefeicao, chaveDiario, composicaoParaRelatorio, type ComposicaoDiario } from "@/lib/assessment/diet-composition";
-import { numeralRomano, opcoesDeLocal } from "@/lib/assessment/food-diary";
+import { copiarRefeicao, numeralRomano, opcoesCopiarRefeicao, opcoesDeLocal } from "@/lib/assessment/food-diary";
 import type { Refeicao } from "@/lib/assessment/types";
 import { RowButton, Select, TextInput } from "./fields";
 
@@ -65,6 +65,17 @@ export function AtypicalDay({ refeicoes, onChange, composicao, calculando, onCal
               <TextInput type="time" value={r.horario} onChange={v => atualizar(r.id, { horario: v })} />
               <Select value={r.local} placeholder="Local" options={opcoesDeLocal(r.local)} onChange={v => atualizar(r.id, { local: v })} />
               <RowButton className="bg-paper hover:bg-line/60 h-auto whitespace-normal" onClick={() => onChange(refeicoes.filter(x => x.id !== r.id))}>Remover refeição</RowButton>
+            </div>
+            <div className="mt-3 flex justify-end">
+              <div className="w-full sm:w-[200px]">
+                <Select
+                  value=""
+                  placeholder="Copiar refeição"
+                  ariaLabel="Copiar refeição"
+                  options={opcoesCopiarRefeicao(refeicoes, r.id)}
+                  onChange={origemId => { if (origemId) onChange(copiarRefeicao(refeicoes, r.id, origemId, novoId)); }}
+                />
+              </div>
             </div>
             <div className="mt-4 space-y-2 border-t border-line/70 pt-4">
               {r.alimentos.map((item, i) => (

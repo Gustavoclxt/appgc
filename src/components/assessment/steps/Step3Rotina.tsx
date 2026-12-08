@@ -842,59 +842,19 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
                 </RowButton>
               </div>
 
-              {r.refeicao.trim().toLocaleLowerCase("pt-BR") === "jantar" && (
-                <div className="mt-3 flex justify-end">
-                  <RowButton
-                    className="inline-flex h-10 w-[134px] items-center justify-center bg-accent text-white ring-accent/40 hover:bg-accent/90"
-                    onClick={() => {
-                      const almoco = a.diarioAlimentar.find(
-                        (refeicao) => refeicao.refeicao.trim().toLocaleLowerCase("pt-BR") === "almoço",
-                      );
-                      if (!almoco) return;
-                      set(
-                        "diarioAlimentar",
-                        a.diarioAlimentar.map((refeicao, refeicaoIndex) =>
-                          refeicaoIndex === i
-                            ? {
-                                ...refeicao,
-                                alimentos: almoco.alimentos.map((item) => ({ ...item, id: novoId() })),
-                              }
-                            : refeicao,
-                        ),
-                      );
+              <div className="mt-3 flex justify-end">
+                <div className="w-full sm:w-[200px]">
+                  <Select
+                    value=""
+                    placeholder="Copiar refeição"
+                    ariaLabel="Copiar refeição"
+                    options={opcoesCopiarRefeicao(a.diarioAlimentar, r.id)}
+                    onChange={(origemId) => {
+                      if (origemId) set("diarioAlimentar", copiarRefeicao(a.diarioAlimentar, r.id, origemId, novoId));
                     }}
-                  >
-                    Copiar Almoço
-                  </RowButton>
+                  />
                 </div>
-              )}
-
-              {r.refeicao.trim().toLocaleLowerCase("pt-BR") === "lanche da tarde" && (
-                <div className="mt-3 flex justify-end">
-                  <RowButton
-                    className="inline-flex h-10 w-[134px] items-center justify-center bg-accent text-white ring-accent/40 hover:bg-accent/90"
-                    onClick={() => {
-                      const desjejum = a.diarioAlimentar.find(
-                        (refeicao) => refeicao.refeicao.trim().toLocaleLowerCase("pt-BR") === "desjejum",
-                      );
-                      if (!desjejum) return;
-                      set(
-                        "diarioAlimentar",
-                        a.diarioAlimentar.map((refeicao, refeicaoIndex) =>
-                          refeicaoIndex === i
-                            ? {
-                                ...refeicao,
-                                alimentos: desjejum.alimentos.map((item) => ({ ...item, id: novoId() })),
-                              }
-                            : refeicao,
-                        ),
-                      );
-                    }}
-                  >
-                    Copiar Desjejum
-                  </RowButton>
-                </div>
-              )}
+              </div>
 
               <div className="mt-4 space-y-2 border-t border-line/70 pt-4">
                 {r.alimentos.map((item, itemIndex) => (

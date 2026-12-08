@@ -177,16 +177,19 @@ export function Select({
   onChange,
   options,
   placeholder = "Selecione",
+  ariaLabel,
 }: {
   value: string;
   onChange: (v: string) => void;
   options: { value: string; label: string }[];
   placeholder?: string;
+  ariaLabel?: string;
 }) {
   return (
     <div className="relative">
       <select
         value={value}
+        aria-label={ariaLabel}
         onChange={(e) => onChange(e.target.value)}
         className={cn(inputBase, "appearance-none bg-white/70 pr-10")}
       >

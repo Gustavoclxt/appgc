@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { LOCAIS_REFEICAO, numeralRomano, opcoesDeLocal } from "./food-diary";
+import { LOCAIS_REFEICAO, copiarRefeicao, numeralRomano, opcoesCopiarRefeicao, opcoesDeLocal } from "./food-diary";
 
 describe("locais do recordatório 24h", () => {
   it("oferece exatamente os 13 locais, na ordem solicitada", () => {
@@ -55,5 +55,36 @@ describe("numeralRomano", () => {
     expect(numeralRomano(11)).toBe("XI");
     expect(numeralRomano(14)).toBe("XIV");
     expect(numeralRomano(20)).toBe("XX");
+  });
+});
+
+describe("copiar refeição", () => {
+  const refeicoes = [
+    { id: "a", refeicao: "Desjejum", horario: "07:00", local: "Casa", alimentos: [{ id: "a1", alimento: "Pão", quantidade: "2 fatias" }, { id: "a2", alimento: "Café", quantidade: "1 xícara" }] },
+    { id: "b", refeicao: "Almoço", horario: "12:00", local: "Trabalho", alimentos: [{ id: "b1", alimento: "Arroz", quantidade: "4 colheres" }] },
+    { id: "c", refeicao: "", horario: "20:00", local: "", alimentos: [{ id: "c1", alimento: "Sopa", quantidade: "1 prato" }] },
+  ];
+
+  it("lista as outras refeições do registro, numeradas como na tela", () => {
+    expect(opcoesCopiarRefeicao(refeicoes, "b")).toEqual([
+      { value: "a", label: "I. Desjejum" },
+      { value: "c", label: "III. Refeição sem nome" },
+    ]);
+  });
+
+  it("substitui os alimentos do destino pelos da origem, em qualquer ordem, sem alterar as demais", () => {
+    let n = 0;
+    const resultado = copiarRefeicao(refeicoes, "a", "c", () => `novo${++n}`);
+    expect(resultado[0]).toEqual({ id: "a", refeicao: "Desjejum", horario: "07:00", local: "Casa", alimentos: [{ id: "novo1", alimento: "Sopa", quantidade: "1 prato" }] });
+    expect(resultado[1]).toBe(refeicoes[1]);
+    expect(resultado[2]).toBe(refeicoes[2]);
+
+    const inverso = copiarRefeicao(refeicoes, "c", "a", () => `novo${++n}`);
+    expect(inverso[2]?.alimentos.map((al) => [al.alimento, al.quantidade])).toEqual([["Pão", "2 fatias"], ["Café", "1 xícara"]]);
+    expect(inverso[2]?.horario).toBe("20:00");
+  });
+
+  it("não altera nada quando a origem não existe no registro", () => {
+    expect(copiarRefeicao(refeicoes, "a", "x", () => "n")).toBe(refeicoes);
   });
 });
