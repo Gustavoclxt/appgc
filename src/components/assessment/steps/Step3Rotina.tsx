@@ -843,7 +843,7 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
               </div>
 
               <div className="mt-3 flex justify-end">
-                <div className="w-full sm:w-[200px]">
+                <div className="w-[158px]">
                   <Select
                     value=""
                     placeholder="Copiar refeição"

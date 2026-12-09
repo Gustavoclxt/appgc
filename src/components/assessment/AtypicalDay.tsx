@@ -68,7 +68,7 @@ export function AtypicalDay({ refeicoes, onChange, composicao, calculando, onCal
               <RowButton className="bg-paper hover:bg-line/60 h-auto whitespace-normal" onClick={() => onChange(refeicoes.filter(x => x.id !== r.id))}>Remover refeição</RowButton>
             </div>
             <div className="mt-3 flex justify-end">
-              <div className="w-full sm:w-[200px]">
+              <div className="w-[158px]">
                 <Select
                   value=""
                   placeholder="Copiar refeição"
