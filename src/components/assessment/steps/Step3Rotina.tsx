@@ -28,7 +28,7 @@ import {
   vegetais,
 } from "@/lib/assessment/food-preferences";
 import { agruparItensPorRefeicao, chaveDiario, composicaoParaRelatorio, type ComposicaoDiario } from "@/lib/assessment/diet-composition";
-import { numeralRomano, opcoesDeLocal } from "@/lib/assessment/food-diary";
+import { copiarRefeicao, numeralRomano, opcoesCopiarRefeicao, opcoesDeLocal } from "@/lib/assessment/food-diary";
 import { DIAS_SEMANA, selecionarDias } from "@/lib/assessment/training-days";
 import { Slider } from "@/components/ui/slider";
 
