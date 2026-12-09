@@ -195,7 +195,7 @@ export function Step2Anamnese({ a, set, d }: StepProps) {
               <OptionRow value={a.planoSaude} onChange={(v) => set("planoSaude", v as typeof a.planoSaude)} options={simNao} />
             </Field>
           )}
-          <Field label="Alergia e/ou intolerância alimentar?">
+          <Field label="Alergia e/ou intolerância alimentar?" className="sm:col-start-1">
             <div className="flex flex-wrap items-center gap-3">
               <OptionRow value={a.alergia} onChange={(v) => set("alergia", v as typeof a.alergia)} options={simNao} />
               {a.alergia === "sim" && (
