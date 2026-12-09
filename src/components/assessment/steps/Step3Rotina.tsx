@@ -517,10 +517,7 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
               ].map((x) => ({ value: x, label: x }))}
             />
           </Field>
-        </div>
-
-        <div className="mt-7 grid grid-cols-1 gap-5">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:items-start">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,140px)] sm:items-start">
             <Field label="Hábito de beliscar ao longo do dia?">
               <OptionRow
                 value={a.habitoBeliscar}
