@@ -48,4 +48,3 @@
 - Reuse HealthConditionsSelect with field-specific choices for digestive symptoms; adapt to the existing array at the field boundary so reports and selection rules remain unchanged.
 - Route every LLM call through LlmGateway (src/shared/llm): pick the model tier by task and the model IDs per provider in llm-model.config.ts, switch provider only through the LLM_PROVIDER secret (lovable or openai), keep system prompts in analysis.prompts.ts and normalize AI output through analysis-result.ts/extraction-result.ts, so no module calls a provider or hard-codes a model.
 - Read the health-plan answer only via planoSaudeInformado so a hidden answer never reaches outputs.
-- Keep the per-meal copy rule in food-diary.ts (opcoesCopiarRefeicao + copiarRefeicao) so the 24h recall and the atypical day share one behaviour while each passes only its own meal list.
