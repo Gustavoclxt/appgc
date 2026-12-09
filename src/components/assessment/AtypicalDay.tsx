@@ -17,10 +17,11 @@ interface Props {
   calculando: boolean;
   onCalcular: () => void;
   onCopiarR24h: () => void;
+  refeicoesR24h: Refeicao[];
   r24h?: ReactNode;
 }
 
-export function AtypicalDay({ refeicoes, onChange, composicao, calculando, onCalcular, onCopiarR24h, r24h }: Props) {
+export function AtypicalDay({ refeicoes, onChange, composicao, calculando, onCalcular, onCopiarR24h, refeicoesR24h, r24h }: Props) {
   const comp = composicaoParaRelatorio(composicao);
   const [foco, setFoco] = useState<string | null>(null);
   const [progresso, setProgresso] = useState(0);
@@ -72,8 +73,8 @@ export function AtypicalDay({ refeicoes, onChange, composicao, calculando, onCal
                   value=""
                   placeholder="Copiar refeição"
                   ariaLabel="Copiar refeição"
-                  options={opcoesCopiarRefeicao(refeicoes, r.id)}
-                  onChange={origemId => { if (origemId) onChange(copiarRefeicao(refeicoes, r.id, origemId, novoId)); }}
+                  options={opcoesCopiarRefeicao(refeicoesR24h, r.id)}
+                  onChange={origemId => { if (origemId) onChange(copiarRefeicao(refeicoes, r.id, origemId, novoId, refeicoesR24h)); }}
                 />
               </div>
             </div>

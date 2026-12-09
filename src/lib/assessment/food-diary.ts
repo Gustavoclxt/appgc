@@ -79,10 +79,11 @@ export function diarioParaRelatorio(refeicoes: Refeicao[]): RefeicaoRelatorio[] 
     }))
     .filter((refeicao) => refeicao.horario || refeicao.local || refeicao.alimentos.length > 0);
 }
-// Menu "Copiar refeição": lista as demais refeições do mesmo registro (R24h ou dia atípico),
-// identificadas pelo mesmo algarismo romano exibido na tela.
-export function opcoesCopiarRefeicao(refeicoes: Refeicao[], destinoId: string): { value: string; label: string }[] {
-  return refeicoes.flatMap((r, i) =>
+// Menu "Copiar refeição": lista as refeições de origem, identificadas pelo algarismo romano exibido na tela.
+// No R24h as origens são as demais refeições do próprio recordatório (a de destino fica de fora);
+// no dia atípico as origens são as refeições do R24h.
+export function opcoesCopiarRefeicao(origens: Refeicao[], destinoId: string): { value: string; label: string }[] {
+  return origens.flatMap((r, i) =>
     r.id === destinoId
       ? []
       : [{ value: r.id, label: `${numeralRomano(i + 1)}. ${r.refeicao.trim() || "Refeição sem nome"}` }],
@@ -90,14 +91,16 @@ export function opcoesCopiarRefeicao(refeicoes: Refeicao[], destinoId: string): 
 }
 
 // Substitui os alimentos da refeição de destino por uma cópia (com novos ids) dos alimentos da origem.
-// Nome, horário e local do destino são preservados; as demais refeições não mudam.
+// Nome, horário e local do destino são preservados; as demais refeições e a lista de origem não mudam.
+// `origens` é a lista onde a origem é procurada: o próprio registro (padrão) ou o R24h, no dia atípico.
 export function copiarRefeicao(
   refeicoes: Refeicao[],
   destinoId: string,
   origemId: string,
   novoId: () => string,
+  origens: Refeicao[] = refeicoes,
 ): Refeicao[] {
-  const origem = refeicoes.find((r) => r.id === origemId);
+  const origem = origens.find((r) => r.id === origemId);
   if (!origem || origemId === destinoId) return refeicoes;
   return refeicoes.map((r) =>
     r.id === destinoId

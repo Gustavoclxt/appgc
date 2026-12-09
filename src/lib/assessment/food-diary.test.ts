@@ -87,4 +87,20 @@ describe("copiar refeição", () => {
   it("não altera nada quando a origem não existe no registro", () => {
     expect(copiarRefeicao(refeicoes, "a", "x", () => "n")).toBe(refeicoes);
   });
+
+  it("no dia atípico, lista todas as refeições do R24h e copia delas sem alterar o R24h", () => {
+    const atipico = [
+      { id: "x", refeicao: "Jantar", horario: "21:00", local: "Pizzaria", alimentos: [{ id: "x1", alimento: "Pizza", quantidade: "3 fatias" }] },
+      { id: "y", refeicao: "Ceia", horario: "23:00", local: "Casa", alimentos: [{ id: "y1", alimento: "Chá", quantidade: "1 xícara" }] },
+    ];
+    expect(opcoesCopiarRefeicao(refeicoes, "x").map((o) => o.label)).toEqual(["I. Desjejum", "II. Almoço", "III. Refeição sem nome"]);
+
+    let n = 0;
+    const resultado = copiarRefeicao(atipico, "x", "b", () => `novo${++n}`, refeicoes);
+    expect(resultado[0]).toEqual({ id: "x", refeicao: "Jantar", horario: "21:00", local: "Pizzaria", alimentos: [{ id: "novo1", alimento: "Arroz", quantidade: "4 colheres" }] });
+    expect(resultado[1]).toBe(atipico[1]);
+    expect(refeicoes[1]?.alimentos).toEqual([{ id: "b1", alimento: "Arroz", quantidade: "4 colheres" }]);
+    // uma refeição do próprio dia atípico não é origem válida
+    expect(copiarRefeicao(atipico, "x", "y", () => "n", refeicoes)).toBe(atipico);
+  });
 });

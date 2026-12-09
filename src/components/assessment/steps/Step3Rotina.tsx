@@ -975,7 +975,7 @@ export function Step3Rotina({ a, set, d, composicao, calculando, onCalcular, dia
           <div className="mt-4 rounded-[14px] bg-accent p-5 text-white">{renderR24h()}</div>
         ) : null}
         {diaAtipico !== null && (
-          <AtypicalDay refeicoes={diaAtipico} onChange={onAlterarDiaAtipico} composicao={composicaoAtipica} calculando={calculando || calculandoAtipico} onCalcular={() => { onCalcular(); onCalcularAtipico(); }} onCopiarR24h={onCopiarR24h} r24h={comp ? renderR24h() : null} />
+          <AtypicalDay refeicoes={diaAtipico} refeicoesR24h={a.diarioAlimentar} onChange={onAlterarDiaAtipico} composicao={composicaoAtipica} calculando={calculando || calculandoAtipico} onCalcular={() => { onCalcular(); onCalcularAtipico(); }} onCopiarR24h={onCopiarR24h} r24h={comp ? renderR24h() : null} />
         )}
       </Panel>
 
